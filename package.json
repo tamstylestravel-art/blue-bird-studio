@@ -1,0 +1,72 @@
+{
+  "name": "blue-bird-hub",
+  "version": "1.0.1",
+  "description": "",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:css": "npx tailwindcss -i ./src/style.css -o ./dist/output.css",
+    "build": "electron-builder"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "adm-zip": "^0.6.0",
+    "axios": "^1.19.0",
+    "electron-updater": "^6.8.9",
+    "find-process": "^2.1.1",
+    "firebase": "^12.17.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.3",
+    "autoprefixer": "^10.5.4",
+    "electron": "^43.4.0",
+    "electron-builder": "^26.15.3",
+    "postcss": "^8.5.26",
+    "tailwindcss": "^3.4.19"
+  },
+  "build": {
+    "appId": "com.bluebirdpictures.studio",
+    "productName": "Blue Bird HUB",
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "assets/bird.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": true,
+      "allowToChangeInstallationDirectory": true,
+      "include": "installer.nsh",
+      "displayLanguageSelector": true,
+      "license": "assets/plugin/installer-assets/License_TH.rtf",
+      "installerIcon": "assets/plugin/installer-assets/bird.ico",
+      "installerHeaderIcon": "assets/plugin/installer-assets/bird.ico",
+      "installerSidebar": "assets/plugin/installer-assets/banner.bmp",
+      "uninstallerIcon": "assets/plugin/installer-assets/bird.ico",
+      "uninstallerSidebar": "assets/plugin/installer-assets/banner.bmp"
+    },
+    "extraResources": [
+      {
+        "from": "assets/plugin",
+        "to": "plugin",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "tamstylestravel-art",
+        "repo": "blue-bird-studio"
+      }
+    ]
+  }
+}
